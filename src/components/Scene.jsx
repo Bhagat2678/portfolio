@@ -1,6 +1,6 @@
 import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Points, PointMaterial, Float, Stars } from '@react-three/drei';
+import { Points, PointMaterial, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
 function ParticleField() {
@@ -36,25 +36,6 @@ function ParticleField() {
     );
 }
 
-function FloatingShapes() {
-    return (
-        <>
-            <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-                <mesh position={[4, 2, -5]}>
-                    <icosahedronGeometry args={[1, 0]} />
-                    <meshStandardMaterial color="#7c3aed" wireframe />
-                </mesh>
-            </Float>
-            <Float speed={1.5} rotationIntensity={1.5} floatIntensity={1.5}>
-                <mesh position={[-5, -1, -3]}>
-                    <torusGeometry args={[0.8, 0.2, 16, 100]} />
-                    <meshStandardMaterial color="#06b6d4" wireframe />
-                </mesh>
-            </Float>
-        </>
-    );
-}
-
 export default function Scene() {
     return (
         <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 1, pointerEvents: 'none' }}>
@@ -62,7 +43,6 @@ export default function Scene() {
                 <ambientLight intensity={0.5} />
                 <directionalLight position={[10, 10, 10]} />
                 <ParticleField />
-                <FloatingShapes />
                 <Stars radius={100} depth={50} count={2000} factor={4} saturation={0} fade speed={1} />
             </Canvas>
         </div>
