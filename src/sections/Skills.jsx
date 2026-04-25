@@ -3,22 +3,20 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skillsData } from '../data/portfolio';
 import {
-    FaReact, FaNodeJs, FaPython, FaFigma, FaGitAlt,
-    FaHtml5, FaCss3Alt, FaJava, FaC,
+    FaReact, FaPython, FaFigma, FaGitAlt, FaJava, FaC,
+    FaBrain, FaCamera, FaMicrochip, FaNetworkWired, FaRobot
 } from 'react-icons/fa6';
 import {
-    SiNextdotjs, SiTypescript, SiTailwindcss, SiThreedotjs, SiFramer,
-    SiPostgresql, SiMongodb, SiCplusplus, SiVercel, SiCodesandbox,
-    SiArduino, SiBlender,
+    SiTailwindcss, SiPostgresql, SiCplusplus, SiVercel, SiCodesandbox,
+    SiArduino, SiOpencv, SiFlask, SiSpringboot
 } from 'react-icons/si';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const iconMap = {
-    FaReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiThreedotjs, SiFramer,
-    FaHtml5, FaCss3Alt,
-    FaNodeJs, FaPython, SiPostgresql, SiMongodb, SiCplusplus, FaJava, FaC,
-    FaFigma, FaGitAlt, SiArduino, SiVercel, SiCodesandbox, SiBlender,
+    FaReact, SiTailwindcss, FaPython, SiPostgresql, SiCplusplus, FaJava, FaC,
+    FaFigma, FaGitAlt, SiArduino, SiVercel, SiCodesandbox,
+    SiOpencv, SiFlask, FaBrain, FaCamera, FaMicrochip, FaNetworkWired, FaRobot, SiSpringboot
 };
 
 export default function Skills() {

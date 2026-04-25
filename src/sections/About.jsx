@@ -71,7 +71,11 @@ export default function About() {
                     </div>
                     <div className="about-text">
                         <h3>A bit about myself</h3>
-                        <p className="about-bio">{aboutData.bio}</p>
+                        <div className="about-bio">
+                            {aboutData.bio.split('\n').map((paragraph, idx) => (
+                                <p key={idx} style={{ marginBottom: '1rem' }}>{paragraph}</p>
+                            ))}
+                        </div>
                         <div className="about-stats">
                             {aboutData.stats.map((stat, i) => (
                                 <div key={i} className="stat-card glass-card">

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { personalInfo } from '../data/portfolio';
 import { FaArrowRight, FaDownload } from 'react-icons/fa6';
+import Scene from '../components/Scene';
 
 export default function Hero() {
     const sectionRef = useRef(null);
@@ -51,6 +52,8 @@ export default function Hero() {
             <div className="hero-orb hero-orb-1" />
             <div className="hero-orb hero-orb-2" />
             <div className="hero-orb hero-orb-3" />
+
+            <Scene />
 
             <div className="hero-content">
                 <p className="hero-greeting" ref={greetingRef} style={{ transform: 'translateY(20px)' }}>

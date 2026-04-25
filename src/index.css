@@ -171,12 +171,14 @@ ul {
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
-  transition: border-color var(--transition-base), background var(--transition-base);
+  transition: border-color var(--transition-base), background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .glass-card:hover {
   border-color: var(--border-glass-hover);
   background: var(--bg-card-hover);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 0 15px rgba(124, 58, 237, 0.1);
 }
 
 /* ============================

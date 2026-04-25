@@ -1,3 +1,8 @@
+import project1Img from '../assets/project1.png';
+import project2Img from '../assets/project2.png';
+import project3Img from '../assets/project3.png';
+import project4Img from '../assets/project4.png';
+
 // ============================================
 // PORTFOLIO DATA — Edit this file to personalize your site
 // ============================================
@@ -6,65 +11,65 @@ export const personalInfo = {
     name: "Bhagat K S",
     firstName: "Bhagat",
     lastName: "K S",
-    roles: ["Full-Stack Developer", "UI/UX Designer", "Creative Coder"],
-    tagline: "I craft digital experiences that blend stunning design with robust engineering.",
+    roles: ["Software Engineer", "AI/ML Enthusiast", "Full-Stack Developer"],
+    tagline: "I craft digital experiences that blend stunning design with robust engineering and AI.",
     email: "bhagatks2678@gmail.com",
     location: "Bengaluru, KA",
-    avatar: "https://media.licdn.com/dms/image/v2/D4E03AQF-bxru4EqxaA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1727367421027?e=1773878400&v=beta&t=VW0T41ivcwKVTas_KCEFpWGVS_DfnhLlLzkUXwKSCnQ",
+    avatar: "https://github.com/Bhagat2678.png",
     resumeUrl: "#",
 };
 
 export const socialLinks = [
     { name: "GitHub", url: "https://github.com/Bhagat2678", icon: "FaGithub" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/bhagat-k-s-3a569032b", icon: "FaLinkedinIn" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/bhagat-k-s-3a569032b/", icon: "FaLinkedinIn" },
+    { name: "Research", url: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696", icon: "FaBook" }
 ];
 
 export const aboutData = {
-    bio: `I'm a Developer with 5+ years of experience 
-building beautiful, performant web applications. I specialize in crafting 
-pixel-perfect frontends and designing scalable backend architectures. 
-When I'm not coding, you'll find me exploring generative art, contributing 
-to open-source, or hiking coastal trails.`,
+    bio: `I am a Computer Science Engineering student with a strong interest in Robotics, IoT, and Artificial Intelligence. I enjoy building intelligent systems by combining programming, machine learning, and real-world hardware integration. My areas of focus include AI, Machine Learning, and Convolutional Neural Networks (CNNs), where I explore applications such as computer vision and automation.
+
+I have hands-on experience working with tools and technologies like Python, OpenCV, and embedded systems, and I am continuously learning to enhance my problem-solving and development skills. I am passionate about creating innovative solutions that bridge the gap between software and hardware, and I am always open to collaboration, learning, and new opportunities in the field of intelligent systems.`,
     stats: [
-        { label: "Years Experience", value: 0 },
-        { label: "Projects Completed", value: 5 },
+        { label: "Projects Completed", value: 4 },
         { label: "Papers Published", value: 2 },
-        { label: "Hackathons", value: 1 },
     ],
 };
 
 export const skillsData = [
     {
-        category: "Frontend", items: [
-            { name: "React", icon: "FaReact", level: 95 },
-            { name: "Next.js", icon: "SiNextdotjs", level: 90 },
-            { name: "TypeScript", icon: "SiTypescript", level: 88 },
-            { name: "Tailwind CSS", icon: "SiTailwindcss", level: 92 },
-            { name: "Three.js", icon: "SiThreedotjs", level: 78 },
-            { name: "Framer Motion", icon: "SiFramer", level: 85 },
-            { name: "Html", icon: "FaHtml5", level: 98 },
-            { name: "Css", icon: "FaCss3Alt", level: 98 },
+        category: "AI & Machine Learning", items: [
+            { name: "Python", icon: "FaPython", level: 95 },
+            { name: "OpenCV", icon: "SiOpencv", level: 90 },
+            { name: "CNNs", icon: "FaBrain", level: 88 },
+            { name: "YOLO", icon: "FaCamera", level: 85 },
+            { name: "Flask", icon: "SiFlask", level: 82 },
+            { name: "Data Processing", icon: "FaNetworkWired", level: 88 },
         ]
     },
     {
-        category: "Backend", items: [
-            { name: "Node.js", icon: "FaNodeJs", level: 90 },
-            { name: "Python", icon: "FaPython", level: 85 },
+        category: "Hardware & IoT", items: [
+            { name: "Arduino", icon: "SiArduino", level: 92 },
+            { name: "Embedded C", icon: "FaMicrochip", level: 90 },
+            { name: "C++", icon: "SiCplusplus", level: 88 },
+            { name: "C", icon: "FaC", level: 90 },
+            { name: "Sensors/RFID", icon: "FaRobot", level: 85 },
+        ]
+    },
+    {
+        category: "Software Eng", items: [
+            { name: "Java", icon: "FaJava", level: 90 },
+            { name: "Spring Boot", icon: "SiSpringboot", level: 85 },
             { name: "PostgreSQL", icon: "SiPostgresql", level: 82 },
-            { name: "MongoDB", icon: "SiMongodb", level: 80 },
-            { name: "C++", icon: "SiCplusplus", level: 95 },
-            { name: "Java", icon: "FaJava", level: 88 },
-            { name: "C", icon: "FaC", level: 92 },
+            { name: "React", icon: "FaReact", level: 85 },
+            { name: "Tailwind CSS", icon: "SiTailwindcss", level: 88 },
         ]
     },
     {
         category: "Tools & Design", items: [
+            { name: "Git", icon: "FaGitAlt", level: 95 },
             { name: "Figma", icon: "FaFigma", level: 88 },
-            { name: "Git", icon: "FaGitAlt", level: 92 },
-            { name: "Arduino", icon: "SiArduino", level: 75 },
-            { name: "Vercel", icon: "SiVercel", level: 90 },
             { name: "VS Code", icon: "SiCodesandbox", level: 95 },
-            { name: "Blender", icon: "SiBlender", level: 70 },
+            { name: "Vercel", icon: "SiVercel", level: 90 },
         ]
     },
 ];
@@ -72,43 +77,43 @@ export const skillsData = [
 export const projectsData = [
     {
         id: 1,
-        title: "Real-Time Maternal and Fetal Monitoring Using a Porta-Wear Based fECG System with Remote Alert Integration",
-        description: "A comprehensive fetal monitoring system that automates toll collection and vehicle tracking using RFID technology and computer vision.",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop",
-        tags: ["Embeded C", "Arduino", "ECG", "Bluetooth", "IoT", "Electrodes", ""],
+        title: "Real-Time Maternal and Fetal Monitoring fECG System",
+        description: "A comprehensive fetal monitoring system that captures fECG data using a porta-wear based system with remote alert integration.",
+        image: project1Img,
+        tags: ["Embedded C", "Arduino", "ECG", "Bluetooth", "IoT", "Healthcare"],
         category: "IoT",
-        liveUrl: "#",
-        githubUrl: "#",
+        liveUrl: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
+        githubUrl: "https://github.com/Bhagat2678",
     },
     {
         id: 2,
         title: "Road-Eye Intelligent Toll Management System",
         description: "A comprehensive toll management system that automates toll collection and vehicle tracking using RFID technology and computer vision.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=500&fit=crop",
-        tags: ["JavaFX", "SpringBoot", "RFID", "PostgreSQL", "OpenCV", "Camera detection", "Vehicle detection", "Number plate detection", "Fraud detection"],
+        image: project2Img,
+        tags: ["JavaFX", "SpringBoot", "RFID", "PostgreSQL", "OpenCV", "Vehicle detection"],
         category: "AI/ML",
-        liveUrl: "#",
-        githubUrl: "#",
+        liveUrl: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
+        githubUrl: "https://github.com/Bhagat2678",
     },
     {
         id: 3,
         title: "Coffee Bean Detection using CNN",
-        description: "A CNN model that detects coffee beans and classifies them based on their quality.",
-        image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=500&fit=crop",
-        tags: ["CNN", "Python"],
+        description: "A CNN model and Flask web application that detects coffee beans and classifies them based on their quality and grade.",
+        image: project3Img,
+        tags: ["CNN", "Python", "Flask", "YOLO", "Computer Vision"],
         category: "AI/ML",
         liveUrl: "#",
-        githubUrl: "#",
+        githubUrl: "https://github.com/Bhagat2678/coffee-bean",
     },
     {
         id: 4,
-        title: "Personal website",
-        description: "A personal website to showcase my skills, projects, and achievements.",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=500&fit=crop",
-        tags: ["React", "Tailwind CSS", "Framer Motion"],
-        category: "Web",
-        liveUrl: "https://bhagat-ks.vercel.app/",
-        githubUrl: "https://github.com/bhagat-ks/bhagat-ks",
+        title: "Servo Face Tracking Implementation",
+        description: "A Python program utilizing computer vision to detect faces and control a servo motor to align the camera in real-time.",
+        image: project4Img,
+        tags: ["Python", "OpenCV", "Servo Motor", "Arduino", "Face Tracking"],
+        category: "AI/ML",
+        liveUrl: "#",
+        githubUrl: "https://github.com/Bhagat2678/servo-face-tracking",
     },
 ];
 
@@ -120,5 +125,13 @@ export const experienceData = [
         period: "2024 — 2028",
         description: "Currently pursuing a Bachelor of Engineering in Computer Science and Engineering with a strong focus on software development, artificial intelligence, and emerging technologies.",
         technologies: ["C", "C++", "Java", "Python", "DSA", "DBMS", "OS", "CN"],
+    },
+    {
+        id: 2,
+        role: "Core Member & Design Team",
+        company: "Makerspace DSATM",
+        period: "Present",
+        description: "Actively involved as a core member and part of the design team at Makerspace DSATM, contributing to innovative projects, collaborative initiatives, and creative designs.",
+        technologies: ["Design", "Prototyping", "Teamwork", "Innovation"],
     },
 ];
