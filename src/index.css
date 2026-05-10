@@ -1191,9 +1191,34 @@ textarea.form-input {
   align-self: flex-start;
 }
 
-.form-submit:hover {
+.form-submit:hover:not(:disabled) {
   transform: translateY(-3px);
   box-shadow: 0 12px 40px rgba(124, 58, 237, 0.3);
+}
+
+.form-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-submit--sending {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  animation: pulse-btn 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-btn {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.form-submit--success {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+}
+
+.form-submit--error {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.3);
 }
 
 /* ============================

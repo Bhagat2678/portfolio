@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import emailjs from '@emailjs/browser';
 import { personalInfo, socialLinks } from '../data/portfolio';
 import {
     FaGithub, FaLinkedinIn, FaDribbble, FaXTwitter,
-    FaEnvelope, FaLocationDot, FaPaperPlane,
+    FaEnvelope, FaLocationDot, FaPaperPlane, FaCheck, FaCircleExclamation,
 } from 'react-icons/fa6';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,6 +16,8 @@ const socialIconMap = {
 
 export default function Contact() {
     const sectionRef = useRef(null);
+    const formRef = useRef(null);
+    const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -32,8 +35,24 @@ export default function Contact() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // Placeholder — connect to a backend or service like Formspree
-        alert('Thanks for your message! (This is a placeholder — connect a backend service)');
+        setStatus('sending');
+
+        emailjs
+            .sendForm(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                formRef.current,
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+            )
+            .then(() => {
+                setStatus('success');
+                formRef.current.reset();
+                setTimeout(() => setStatus('idle'), 5000);
+            })
+            .catch(() => {
+                setStatus('error');
+                setTimeout(() => setStatus('idle'), 5000);
+            });
     };
 
     return (
@@ -82,21 +101,28 @@ export default function Contact() {
                             })}
                         </div>
                     </div>
-                    <form className="contact-form" onSubmit={handleSubmit}>
+                    <form className="contact-form" ref={formRef} onSubmit={handleSubmit}>
                         <div className="form-group">
-                            <input type="text" className="form-input" placeholder="Your Name" required />
+                            <input type="text" name="from_name" className="form-input" placeholder="Your Name" required />
                         </div>
                         <div className="form-group">
-                            <input type="email" className="form-input" placeholder="Your Email" required />
+                            <input type="email" name="from_email" className="form-input" placeholder="Your Email" required />
                         </div>
                         <div className="form-group">
-                            <input type="text" className="form-input" placeholder="Subject" />
+                            <input type="text" name="subject" className="form-input" placeholder="Subject" />
                         </div>
                         <div className="form-group">
-                            <textarea className="form-input" placeholder="Your Message" required />
+                            <textarea name="message" className="form-input" placeholder="Your Message" required />
                         </div>
-                        <button type="submit" className="form-submit">
-                            Send Message <FaPaperPlane />
+                        <button
+                            type="submit"
+                            className={`form-submit ${status !== 'idle' ? `form-submit--${status}` : ''}`}
+                            disabled={status === 'sending'}
+                        >
+                            {status === 'idle' && <>Send Message <FaPaperPlane /></>}
+                            {status === 'sending' && <>Sending...</>}
+                            {status === 'success' && <>Message Sent! <FaCheck /></>}
+                            {status === 'error' && <>Failed — Try Again <FaCircleExclamation /></>}
                         </button>
                     </form>
                 </div>
