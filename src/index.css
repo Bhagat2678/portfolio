@@ -464,7 +464,6 @@ ul {
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
-  opacity: 0;
 }
 
 .btn-primary {
@@ -1369,4 +1368,325 @@ textarea.form-input {
   .section {
     padding: 3rem 1rem;
   }
+}
+
+/* ============================
+   ANIME.JS ENHANCED ANIMATIONS
+   ============================ */
+
+/* Gradient text shimmer effect */
+.gradient-text {
+  background-size: 200% auto;
+  animation: textShimmer 4s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+/* Enhanced glass card glow on hover */
+.glass-card:hover {
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(124, 58, 237, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Skill card icon pulse on hover */
+.skill-card:hover .skill-icon {
+  animation: iconPulse 0.6s ease-out;
+}
+
+@keyframes iconPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+
+/* Enhanced hero orb breathing */
+.hero-orb {
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+.hero-orb-1 { animation-duration: 7s; }
+.hero-orb-2 { animation-duration: 9s; animation-delay: -3s; }
+.hero-orb-3 { animation-duration: 11s; animation-delay: -5s; }
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    filter: blur(80px);
+  }
+  25% {
+    transform: translate(25px, -35px) scale(1.08);
+    filter: blur(90px);
+  }
+  50% {
+    transform: translate(-10px, 20px) scale(0.95);
+    filter: blur(75px);
+  }
+  75% {
+    transform: translate(-20px, -10px) scale(1.03);
+    filter: blur(85px);
+  }
+}
+
+/* Glowing timeline dot */
+.timeline-dot {
+  position: relative;
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  opacity: 0;
+  animation: dotGlow 2.5s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes dotGlow {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 0.25; transform: scale(1.6); }
+}
+
+/* Button magnetic hover ripple */
+.btn-primary,
+.nav-cta,
+.form-submit {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.nav-cta::after,
+.form-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.nav-cta:hover::after,
+.form-submit:hover::after {
+  opacity: 1;
+}
+
+/* Contact icon hover glow */
+.contact-detail-icon {
+  transition: all var(--transition-base);
+}
+
+.contact-detail:hover .contact-detail-icon {
+  background: rgba(124, 58, 237, 0.2);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+  transform: scale(1.1);
+}
+
+/* Social link hover animation */
+.social-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+}
+
+.social-link:hover::before {
+  opacity: 0.12;
+}
+
+.social-link:hover {
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+}
+
+/* Form input focus glow enhancement */
+.form-input:focus {
+  border-color: var(--accent-1);
+  box-shadow:
+    0 0 0 3px rgba(124, 58, 237, 0.1),
+    0 0 20px rgba(124, 58, 237, 0.05);
+}
+
+/* Enhanced scroll line with gradient pulse */
+.scroll-line {
+  position: relative;
+  background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);
+}
+
+/* Project card image shimmer overlay */
+.project-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  z-index: 1;
+  pointer-events: none;
+  animation: imageShimmer 6s ease-in-out infinite;
+}
+
+@keyframes imageShimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Skill level bar gradient pulse */
+.skill-level-fill {
+  position: relative;
+  background: var(--gradient-primary);
+  background-size: 200% 100%;
+  animation: barPulse 3s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* Section divider subtle line */
+.section + .section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: var(--gradient-primary);
+  opacity: 0.3;
+}
+
+/* Enhanced navbar link hover */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity var(--transition-fast);
+}
+
+.nav-link.active::before {
+  opacity: 1;
+}
+
+/* Back to top hover effect */
+.back-to-top {
+  position: relative;
+  overflow: hidden;
+}
+
+.back-to-top::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: rgba(124, 58, 237, 0.1);
+  transition: height 0.3s ease;
+  border-radius: 50%;
+}
+
+.back-to-top:hover::after {
+  height: 100%;
+}
+
+/* Preloader bar enhanced gradient */
+.preloader-bar-fill {
+  background: var(--gradient-primary);
+  background-size: 200% 100%;
+  animation: preloaderShimmer 1s ease-in-out infinite;
+}
+
+@keyframes preloaderShimmer {
+  0% { background-position: -100% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Stat card number glow */
+.stat-value {
+  text-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+/* About image ring enhanced spin */
+.about-image-ring::before {
+  animation: spinGlow 20s linear infinite;
+}
+
+@keyframes spinGlow {
+  0% {
+    transform: rotate(0deg);
+    border-color: rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    border-color: rgba(6, 182, 212, 0.4);
+  }
+  100% {
+    transform: rotate(360deg);
+    border-color: rgba(124, 58, 237, 0.3);
+  }
+}
+
+/* Timeline card hover lift */
+.timeline-card {
+  transition: all var(--transition-base);
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(124, 58, 237, 0.08);
+}
+
+/* Project tag hover effect */
+.project-tag {
+  transition: all var(--transition-fast);
+}
+
+.project-tag:hover {
+  background: rgba(124, 58, 237, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Timeline tech tag hover */
+.timeline-tech-tag {
+  transition: all var(--transition-fast);
+}
+
+.timeline-tech-tag:hover {
+  background: rgba(6, 182, 212, 0.2);
+  transform: translateY(-1px);
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { animate } from 'animejs';
 
 export default function CustomCursor() {
     const dotRef = useRef(null);
@@ -11,8 +11,18 @@ export default function CustomCursor() {
         if (!dot || !ring) return;
 
         const moveCursor = (e) => {
-            gsap.to(dot, { x: e.clientX - 4, y: e.clientY - 4, duration: 0.1, ease: 'power2.out' });
-            gsap.to(ring, { x: e.clientX - 20, y: e.clientY - 20, duration: 0.25, ease: 'power2.out' });
+            animate(dot, {
+                translateX: e.clientX - 4,
+                translateY: e.clientY - 4,
+                duration: 80,
+                ease: 'outQuad',
+            });
+            animate(ring, {
+                translateX: e.clientX - 20,
+                translateY: e.clientY - 20,
+                duration: 200,
+                ease: 'outQuad',
+            });
         };
 
         const handleHoverEnter = () => ring.classList.add('hover');

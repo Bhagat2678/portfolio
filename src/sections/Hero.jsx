@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { animate, createTimeline, stagger } from 'animejs';
 import { personalInfo } from '../data/portfolio';
 import { FaArrowRight, FaDownload } from 'react-icons/fa6';
 import Scene from '../components/Scene';
@@ -11,37 +11,80 @@ export default function Hero() {
     const roleRef = useRef(null);
     const buttonsRef = useRef(null);
     const scrollRef = useRef(null);
+    const orbsAnimated = useRef(false);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ delay: 2.5 });
+        const tl = createTimeline({
+            defaults: {
+                ease: 'outExpo',
+            },
+            delay: 2500,
+        });
 
-            tl.to(greetingRef.current, {
-                opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
-            });
+        // Greeting slides up with fade
+        tl.add(greetingRef.current, {
+            opacity: [0, 1],
+            translateY: [30, 0],
+            duration: 700,
+        });
 
-            const chars = nameRef.current?.querySelectorAll('.char');
-            if (chars) {
-                tl.to(chars, {
-                    opacity: 1, y: 0, rotateX: 0,
-                    duration: 0.6, stagger: 0.03, ease: 'back.out(1.5)',
-                }, '-=0.3');
+        // Name characters cascade in with 3D rotation
+        const chars = nameRef.current?.querySelectorAll('.char');
+        if (chars && chars.length > 0) {
+            tl.add(chars, {
+                opacity: [0, 1],
+                translateY: [80, 0],
+                rotateX: [40, 0],
+                scale: [0.5, 1],
+                duration: 700,
+                delay: stagger(30),
+                ease: 'outBack',
+            }, '-=300');
+        }
+
+        // Role text slides in
+        tl.add(roleRef.current, {
+            opacity: [0, 1],
+            translateY: [25, 0],
+            duration: 700,
+        }, '-=200');
+
+        // Buttons pop in
+        const buttons = buttonsRef.current?.children;
+        if (buttons && buttons.length > 0) {
+            tl.add(buttons, {
+                opacity: [0, 1],
+                translateY: [30, 0],
+                scale: [0.8, 1],
+                duration: 600,
+                delay: stagger(120),
+                ease: 'outBack',
+            }, '-=300');
+        }
+
+        // Scroll indicator fades in
+        tl.add(scrollRef.current, {
+            opacity: [0, 1],
+            translateY: [15, 0],
+            duration: 800,
+        }, '-=200');
+
+        // Animate hero orbs with a mesmerizing pulse after hero loads
+        if (!orbsAnimated.current) {
+            orbsAnimated.current = true;
+            const orbs = sectionRef.current?.querySelectorAll('.hero-orb');
+            if (orbs && orbs.length > 0) {
+                animate(orbs, {
+                    scale: [0.8, 1.1, 1],
+                    opacity: [0, 0.35],
+                    duration: 2000,
+                    delay: stagger(300, { start: 2800 }),
+                    ease: 'outQuad',
+                });
             }
+        }
 
-            tl.to(roleRef.current, {
-                opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
-            }, '-=0.2');
-
-            tl.to(buttonsRef.current, {
-                opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
-            }, '-=0.3');
-
-            tl.to(scrollRef.current, {
-                opacity: 1, duration: 0.8, ease: 'power2.out',
-            }, '-=0.2');
-        }, sectionRef);
-
-        return () => ctx.revert();
+        return () => tl.cancel();
     }, []);
 
     const fullName = `${personalInfo.firstName} ${personalInfo.lastName}`;
@@ -56,7 +99,7 @@ export default function Hero() {
             <Scene />
 
             <div className="hero-content">
-                <p className="hero-greeting" ref={greetingRef} style={{ transform: 'translateY(20px)' }}>
+                <p className="hero-greeting" ref={greetingRef} style={{ opacity: 0, transform: 'translateY(30px)' }}>
                     👋 Hello, I'm
                 </p>
                 <h1 className="hero-name" ref={nameRef}>
@@ -66,23 +109,23 @@ export default function Hero() {
                         </span>
                     ))}
                 </h1>
-                <p className="hero-role" ref={roleRef} style={{ transform: 'translateY(20px)' }}>
+                <p className="hero-role" ref={roleRef} style={{ opacity: 0, transform: 'translateY(25px)' }}>
                     {personalInfo.tagline}
                 </p>
-                <div className="hero-buttons" ref={buttonsRef} style={{ transform: 'translateY(20px)' }}>
-                    <a href="#projects" className="btn-primary" onClick={(e) => {
+                <div className="hero-buttons" ref={buttonsRef}>
+                    <a href="#projects" className="btn-primary" style={{ opacity: 0 }} onClick={(e) => {
                         e.preventDefault();
                         document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
                     }}>
                         View My Work <FaArrowRight />
                     </a>
-                    <a href={personalInfo.resumeUrl} className="btn-secondary">
+                    <a href={personalInfo.resumeUrl} className="btn-secondary" style={{ opacity: 0 }}>
                         <FaDownload /> Download CV
                     </a>
                 </div>
             </div>
 
-            <div className="hero-scroll" ref={scrollRef}>
+            <div className="hero-scroll" ref={scrollRef} style={{ opacity: 0 }}>
                 <span>Scroll</span>
                 <div className="scroll-line" />
             </div>

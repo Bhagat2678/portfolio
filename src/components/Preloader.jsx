@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { animate, createTimeline, stagger } from 'animejs';
 
 export default function Preloader({ onComplete }) {
     const preloaderRef = useRef(null);
@@ -8,12 +8,13 @@ export default function Preloader({ onComplete }) {
     const [show, setShow] = useState(true);
 
     useEffect(() => {
-        const tl = gsap.timeline({
+        const tl = createTimeline({
             onComplete: () => {
-                gsap.to(preloaderRef.current, {
-                    yPercent: -100,
-                    duration: 0.8,
-                    ease: 'power3.inOut',
+                // Slide the preloader up with anime.js
+                animate(preloaderRef.current, {
+                    translateY: '-100%',
+                    duration: 800,
+                    ease: 'inOutQuart',
                     onComplete: () => {
                         setShow(false);
                         onComplete?.();
@@ -22,21 +23,33 @@ export default function Preloader({ onComplete }) {
             },
         });
 
-        // Animate each character
+        // Animate each character with a bouncy entrance
         const chars = nameRef.current?.querySelectorAll('.char');
-        if (chars) {
-            tl.fromTo(
-                chars,
-                { y: 60, opacity: 0, rotateX: 40 },
-                { y: 0, opacity: 1, rotateX: 0, duration: 0.8, stagger: 0.05, ease: 'back.out(2)' }
-            );
+        if (chars && chars.length > 0) {
+            tl.add(chars, {
+                translateY: [60, 0],
+                opacity: [0, 1],
+                rotateX: [40, 0],
+                duration: 800,
+                delay: stagger(50),
+                ease: 'outBack',
+            });
         }
 
-        // Animate progress bar
-        tl.to(barRef.current, { width: '100%', duration: 1.2, ease: 'power2.inOut' }, '-=0.4');
-        tl.to({}, { duration: 0.3 }); // Brief pause
+        // Animate progress bar fill
+        tl.add(barRef.current, {
+            width: '100%',
+            duration: 1200,
+            ease: 'inOutQuad',
+        }, '-=400');
 
-        return () => tl.kill();
+        // Brief pause before exiting
+        tl.add(barRef.current, {
+            opacity: 1,
+            duration: 300,
+        });
+
+        return () => tl.cancel();
     }, [onComplete]);
 
     if (!show) return null;

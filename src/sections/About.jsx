@@ -1,31 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { animate, stagger } from 'animejs';
 import { aboutData, personalInfo } from '../data/portfolio';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function AnimatedCounter({ value, suffix = '+' }) {
     const [count, setCount] = useState(0);
     const ref = useRef(null);
+    const hasAnimated = useRef(false);
 
     useEffect(() => {
-        const trigger = ScrollTrigger.create({
-            trigger: ref.current,
-            start: 'top 80%',
-            onEnter: () => {
-                gsap.to({ val: 0 }, {
-                    val: value,
-                    duration: 2,
-                    ease: 'power2.out',
-                    onUpdate: function () {
-                        setCount(Math.floor(this.targets()[0].val));
-                    },
+        const el = ref.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !hasAnimated.current) {
+                        hasAnimated.current = true;
+                        const obj = { val: 0 };
+                        animate(obj, {
+                            val: value,
+                            duration: 2000,
+                            ease: 'outExpo',
+                            onUpdate: () => {
+                                setCount(Math.floor(obj.val));
+                            },
+                        });
+                        observer.unobserve(entry.target);
+                    }
                 });
             },
-            once: true,
-        });
-        return () => trigger.kill();
+            { threshold: 0.3 }
+        );
+
+        observer.observe(el);
+        return () => observer.disconnect();
     }, [value]);
 
     return <span ref={ref}>{count}{suffix}</span>;
@@ -33,34 +41,98 @@ function AnimatedCounter({ value, suffix = '+' }) {
 
 export default function About() {
     const sectionRef = useRef(null);
+    const imageRef = useRef(null);
+    const textRef = useRef(null);
+    const statsRef = useRef(null);
+    const labelRef = useRef(null);
+    const titleRef = useRef(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.from('.about-image-wrapper', {
-                scrollTrigger: { trigger: '.about-grid', start: 'top 75%' },
-                x: -60, opacity: 0, duration: 1, ease: 'power3.out',
-            });
-            gsap.from('.about-text', {
-                scrollTrigger: { trigger: '.about-grid', start: 'top 75%' },
-                x: 60, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2,
-            });
-            gsap.from('.stat-card', {
-                scrollTrigger: { trigger: '.about-stats', start: 'top 85%' },
-                y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-            });
-        }, sectionRef);
-        return () => ctx.revert();
+        const section = sectionRef.current;
+        if (!section) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        // Section label + title sweep in
+                        if (labelRef.current) {
+                            animate(labelRef.current, {
+                                opacity: [0, 1],
+                                translateX: [-30, 0],
+                                duration: 600,
+                                ease: 'outQuart',
+                            });
+                        }
+                        if (titleRef.current) {
+                            animate(titleRef.current, {
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 700,
+                                delay: 100,
+                                ease: 'outQuart',
+                            });
+                        }
+
+                        // Image wrapper - dramatic scale + rotation entrance
+                        if (imageRef.current) {
+                            animate(imageRef.current, {
+                                opacity: [0, 1],
+                                translateX: [-80, 0],
+                                scale: [0.7, 1],
+                                rotate: [-5, 0],
+                                duration: 1000,
+                                delay: 200,
+                                ease: 'outExpo',
+                            });
+                        }
+
+                        // About text slides in from the right
+                        if (textRef.current) {
+                            animate(textRef.current, {
+                                opacity: [0, 1],
+                                translateX: [80, 0],
+                                duration: 1000,
+                                delay: 350,
+                                ease: 'outExpo',
+                            });
+                        }
+
+                        // Stat cards stagger in with scale bounce
+                        if (statsRef.current) {
+                            const statCards = statsRef.current.querySelectorAll('.stat-card');
+                            if (statCards.length > 0) {
+                                animate(statCards, {
+                                    opacity: [0, 1],
+                                    translateY: [40, 0],
+                                    scale: [0.8, 1],
+                                    duration: 700,
+                                    delay: stagger(120, { start: 600 }),
+                                    ease: 'outBack',
+                                });
+                            }
+                        }
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+
+        observer.observe(section);
+        return () => observer.disconnect();
     }, []);
 
     return (
         <section className="section about" id="about" ref={sectionRef}>
             <div className="container">
-                <div className="section-label">About Me</div>
-                <h2 className="section-title">
+                <div className="section-label" ref={labelRef} style={{ opacity: 0 }}>About Me</div>
+                <h2 className="section-title" ref={titleRef} style={{ opacity: 0 }}>
                     Passionate about creating <span className="gradient-text">digital magic</span>
                 </h2>
                 <div className="about-grid">
-                    <div className="about-image-wrapper">
+                    <div className="about-image-wrapper" ref={imageRef} style={{ opacity: 0 }}>
                         <div className="about-image-ring">
                             <img
                                 src={personalInfo.avatar}
@@ -69,16 +141,16 @@ export default function About() {
                             />
                         </div>
                     </div>
-                    <div className="about-text">
+                    <div className="about-text" ref={textRef} style={{ opacity: 0 }}>
                         <h3>A bit about myself</h3>
                         <div className="about-bio">
                             {aboutData.bio.split('\n').map((paragraph, idx) => (
                                 <p key={idx} style={{ marginBottom: '1rem' }}>{paragraph}</p>
                             ))}
                         </div>
-                        <div className="about-stats">
+                        <div className="about-stats" ref={statsRef}>
                             {aboutData.stats.map((stat, i) => (
-                                <div key={i} className="stat-card glass-card">
+                                <div key={i} className="stat-card glass-card" style={{ opacity: 0 }}>
                                     <div className="stat-value">
                                         <AnimatedCounter value={stat.value} />
                                     </div>
