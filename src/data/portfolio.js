@@ -4,134 +4,175 @@ import project3Img from '../assets/project3.png';
 import project4Img from '../assets/project4.png';
 
 // ============================================
-// PORTFOLIO DATA — Edit this file to personalize your site
+// PORTFOLIO DATA — Synced with Bhagat_KS_Resume.pdf
 // ============================================
 
 export const personalInfo = {
     name: "Bhagat K S",
     firstName: "Bhagat",
     lastName: "K S",
-    roles: ["Software Engineer", "AI/ML Enthusiast", "Full-Stack Developer"],
-    tagline: "I craft digital experiences that blend stunning design with robust engineering and AI.",
+    roles: ["AI/ML Engineer", "Full-Stack Developer", "Computer Vision Engineer"],
+    tagline: "I build intelligent systems that merge cutting-edge AI, computer vision, and robust full-stack engineering.",
     email: "bhagatks2678@gmail.com",
-    location: "Bengaluru, KA",
+    phone: "+91 98806 03233",
+    location: "Bengaluru, Karnataka",
     avatar: "https://github.com/Bhagat2678.png",
-    resumeUrl: "#",
+    resumeUrl: "/Bhagat_KS_Resume.pdf",
 };
 
 export const socialLinks = [
     { name: "GitHub", url: "https://github.com/Bhagat2678", icon: "FaGithub" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/bhagat-k-s-3a569032b/", icon: "FaLinkedinIn" },
-    { name: "Research", url: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696", icon: "FaBook" }
+    { name: "Research", url: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696", icon: "FaBook" },
 ];
 
 export const aboutData = {
-    bio: `I am a Computer Science Engineering student with a strong interest in Robotics, IoT, and Artificial Intelligence. I enjoy building intelligent systems by combining programming, machine learning, and real-world hardware integration. My areas of focus include AI, Machine Learning, and Convolutional Neural Networks (CNNs), where I explore applications such as computer vision and automation.
+    bio: `I'm a Computer Science Engineering student at Dayananda Sagar Academy of Technology and Management, specializing in AI/ML, Computer Vision, and Full-Stack Development. With a CGPA of 8.54, I build intelligent systems that bridge the gap between cutting-edge research and real-world applications.
 
-I have hands-on experience working with tools and technologies like Python, OpenCV, and embedded systems, and I am continuously learning to enhance my problem-solving and development skills. I am passionate about creating innovative solutions that bridge the gap between software and hardware, and I am always open to collaboration, learning, and new opportunities in the field of intelligent systems.`,
+My work spans custom-trained deep learning models (YOLOv8, CNNs, ArcFace embeddings), scalable backend architectures (FastAPI, Django, Node.js), and modern frontend experiences (React, TypeScript, Vite). I'm passionate about deploying AI solutions that solve tangible problems — from coffee bean quality grading to AI-powered legal dispute platforms.
+
+I've also published two research papers (IEEE CSITSS and AIJFR) and actively contribute to the tech community through Makerspace DSATM, where I organized a national-level hardware makeathon with 120+ participants.`,
     stats: [
-        { label: "Projects Completed", value: 4 },
-        { label: "Papers Published", value: 2 },
+        { label: "Projects Completed", value: 5, suffix: "+" },
+        { label: "Papers Published", value: 2, suffix: "" },
+        { label: "CGPA", value: 8.54, suffix: "", toFixed: 2 },
     ],
 };
 
 export const skillsData = [
     {
-        category: "AI & Machine Learning", items: [
+        category: "AI & ML",
+        items: [
             { name: "Python", icon: "FaPython", level: 95 },
-            { name: "OpenCV", icon: "SiOpencv", level: 90 },
+            { name: "PyTorch", icon: "SiPytorch", level: 88 },
+            { name: "OpenCV", icon: "SiOpencv", level: 92 },
+            { name: "YOLOv8", icon: "FaCamera", level: 87 },
             { name: "CNNs", icon: "FaBrain", level: 88 },
-            { name: "YOLO", icon: "FaCamera", level: 85 },
-            { name: "Flask", icon: "SiFlask", level: 82 },
-            { name: "Data Processing", icon: "FaNetworkWired", level: 88 },
-        ]
+            { name: "GPT-4o / LLMs", icon: "FaRobot", level: 82 },
+        ],
     },
     {
-        category: "Hardware & IoT", items: [
-            { name: "Arduino", icon: "SiArduino", level: 92 },
-            { name: "Embedded C", icon: "FaMicrochip", level: 90 },
-            { name: "C++", icon: "SiCplusplus", level: 88 },
-            { name: "C", icon: "FaC", level: 90 },
-            { name: "Sensors/RFID", icon: "FaRobot", level: 85 },
-        ]
+        category: "Backend",
+        items: [
+            { name: "FastAPI", icon: "SiFastapi", level: 85 },
+            { name: "Django", icon: "SiDjango", level: 83 },
+            { name: "Node.js", icon: "FaNodeJs", level: 82 },
+            { name: "Flask", icon: "SiFlask", level: 85 },
+            { name: "PostgreSQL", icon: "SiPostgresql", level: 84 },
+            { name: "Redis", icon: "SiRedis", level: 78 },
+        ],
     },
     {
-        category: "Software Eng", items: [
-            { name: "Java", icon: "FaJava", level: 90 },
-            { name: "Spring Boot", icon: "SiSpringboot", level: 85 },
-            { name: "PostgreSQL", icon: "SiPostgresql", level: 82 },
-            { name: "React", icon: "FaReact", level: 85 },
+        category: "Frontend",
+        items: [
+            { name: "React", icon: "FaReact", level: 90 },
+            { name: "TypeScript", icon: "SiTypescript", level: 83 },
             { name: "Tailwind CSS", icon: "SiTailwindcss", level: 88 },
-        ]
+            { name: "Vite", icon: "SiVite", level: 85 },
+            { name: "JavaScript", icon: "SiJavascript", level: 90 },
+            { name: "Zustand", icon: "FaNetworkWired", level: 78 },
+        ],
     },
     {
-        category: "Tools & Design", items: [
+        category: "DevOps & Tools",
+        items: [
+            { name: "Docker", icon: "FaDocker", level: 80 },
             { name: "Git", icon: "FaGitAlt", level: 95 },
-            { name: "Figma", icon: "FaFigma", level: 88 },
-            { name: "VS Code", icon: "SiCodesandbox", level: 95 },
-            { name: "Vercel", icon: "SiVercel", level: 90 },
-        ]
+            { name: "GitHub Actions", icon: "FaGithub", level: 78 },
+            { name: "AWS S3", icon: "FaAws", level: 75 },
+            { name: "Linux", icon: "FaLinux", level: 82 },
+            { name: "Java", icon: "FaJava", level: 88 },
+        ],
     },
 ];
 
 export const projectsData = [
     {
         id: 1,
-        title: "Real-Time Maternal and Fetal Monitoring fECG System",
-        description: "A comprehensive fetal monitoring system that captures fECG data using a porta-wear based system with remote alert integration.",
+        title: "Coffee Bean Detection & Analysis",
+        description: "AI-powered coffee bean quality analysis system trained on 6,000+ images achieving ~80% detection accuracy. Features defect detection, grading, density estimation, color analysis, and ArcFace embeddings for front/back bean matching across captures.",
         image: project1Img,
-        tags: ["Embedded C", "Arduino", "ECG", "Bluetooth", "IoT", "Healthcare"],
-        category: "IoT",
-        liveUrl: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
-        githubUrl: "https://github.com/Bhagat2678",
-    },
-    {
-        id: 2,
-        title: "Road-Eye Intelligent Toll Management System",
-        description: "A comprehensive toll management system that automates toll collection and vehicle tracking using RFID technology and computer vision.",
-        image: project2Img,
-        tags: ["JavaFX", "SpringBoot", "RFID", "PostgreSQL", "OpenCV", "Vehicle detection"],
-        category: "AI/ML",
-        liveUrl: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
-        githubUrl: "https://github.com/Bhagat2678",
-    },
-    {
-        id: 3,
-        title: "Coffee Bean Detection using CNN",
-        description: "A CNN model and Flask web application that detects coffee beans and classifies them based on their quality and grade.",
-        image: project3Img,
-        tags: ["CNN", "Python", "Flask", "YOLO", "Computer Vision"],
+        tags: ["YOLOv8", "PyTorch", "ResNet-18", "ArcFace", "OpenCV", "Flask", "SQLite"],
         category: "AI/ML",
         liveUrl: "#",
         githubUrl: "https://github.com/Bhagat2678/coffee-bean",
+        status: "Ongoing",
+    },
+    {
+        id: 2,
+        title: "AgentCraft — AI SaaS Platform",
+        description: "AI SaaS platform for customer support chatbot deployment. Includes database schema design, FastAPI backend, React frontend with Zustand & React Query, Docker dev environment, and MVP features: auth, chatbot config, and knowledge ingestion.",
+        image: project2Img,
+        tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "pgvector", "Redis", "Docker"],
+        category: "Full-Stack",
+        liveUrl: "#",
+        githubUrl: "https://github.com/Bhagat2678",
+        status: "In Development",
+    },
+    {
+        id: 3,
+        title: "EvidenceChain (Mike-Ross)",
+        description: "AI legal dispute preparation platform with dispute classification, OCR document processing, timeline construction, PDF generation, and ChromaDB-powered RAG workflows over a knowledge base of 15+ Indian laws.",
+        image: project3Img,
+        tags: ["React 19", "Django", "GPT-4o", "ChromaDB", "Celery", "AWS S3", "PostgreSQL"],
+        category: "Full-Stack",
+        liveUrl: "#",
+        githubUrl: "https://github.com/Bhagat2678",
     },
     {
         id: 4,
-        title: "Servo Face Tracking Implementation",
-        description: "A Python program utilizing computer vision to detect faces and control a servo motor to align the camera in real-time.",
+        title: "Toll Evasion Detection System",
+        description: "Comprehensive toll management system supporting vehicle tracking, toll calculation, auth, and transaction management. Integrated OpenCV-based vehicle capture with MVC architecture in Java 21 and JavaFX.",
         image: project4Img,
-        tags: ["Python", "OpenCV", "Servo Motor", "Arduino", "Face Tracking"],
+        tags: ["Java 21", "JavaFX", "PostgreSQL", "OpenCV", "Maven", "MVC"],
         category: "AI/ML",
+        liveUrl: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
+        githubUrl: "https://github.com/Bhagat2678",
+    },
+    {
+        id: 5,
+        title: "Zenvest — Personal Finance Manager",
+        description: "Full-stack personal finance management system with transaction tracking, budgets, financial goals, wallets, and recurring payments. JWT-based auth with bcrypt, normalized MySQL schemas, and structured routing.",
+        image: project1Img,
+        tags: ["Node.js", "Express.js", "MySQL", "JWT", "bcrypt", "HTML/CSS"],
+        category: "Full-Stack",
         liveUrl: "#",
-        githubUrl: "https://github.com/Bhagat2678/servo-face-tracking",
+        githubUrl: "https://github.com/Bhagat2678",
     },
 ];
 
 export const experienceData = [
     {
         id: 1,
-        role: "Student",
-        company: "Dayananda Sagar Academy of Technology and Management",
-        period: "2024 — 2028",
-        description: "Currently pursuing a Bachelor of Engineering in Computer Science and Engineering with a strong focus on software development, artificial intelligence, and emerging technologies.",
-        technologies: ["C", "C++", "Java", "Python", "DSA", "DBMS", "OS", "CN"],
+        role: "Event Coordinator & Creative Designer",
+        company: "Maker Space DSATM",
+        period: "Mar 2025 — Present",
+        description: "Core organizing committee member for 'The Edge of Intelligence,' a national-level hardware makeathon with 30 teams and 120+ participants. Handled scheduling, logistics, on-ground operations, and designed all event branding and promotional assets.",
+        technologies: ["Event Management", "Design", "Branding", "Logistics", "Leadership"],
     },
     {
         id: 2,
-        role: "Core Member & Design Team",
-        company: "Makerspace DSATM",
-        period: "Present",
-        description: "Actively involved as a core member and part of the design team at Makerspace DSATM, contributing to innovative projects, collaborative initiatives, and creative designs.",
-        technologies: ["Design", "Prototyping", "Teamwork", "Innovation"],
+        role: "Bachelor of Engineering — Computer Science & Engineering",
+        company: "Dayananda Sagar Academy of Technology and Management",
+        period: "2024 — 2028",
+        description: "Currently pursuing BE in CSE with a CGPA of 8.54 / 10. Strong focus on AI/ML, computer vision, full-stack development, and intelligent systems. Published two research papers (IEEE CSITSS 2025 and AIJFR 2025).",
+        technologies: ["Python", "Java", "DSA", "DBMS", "Operating Systems", "Computer Networks", "ML"],
+    },
+];
+
+export const publicationsData = [
+    {
+        id: 1,
+        title: "Real-Time Maternal and Fetal Monitoring Using a Low-Cost fECG-Based System",
+        venue: "9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS), IEEE, 2025",
+        description: "Proposed a low-cost perinatal monitoring system using fECG sensors and signal processing for real-time maternal and fetal health monitoring.",
+        url: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
+    },
+    {
+        id: 2,
+        title: "A Study On Indian Toll Management",
+        venue: "Advanced International Journal for Research (AIJFR), E-ISSN: 3048-7641, 2025",
+        description: "Surveyed toll plaza systems covering capacity and LOS modeling, RFID/GPS tracking, AI/ML traffic prediction, and smart traffic management approaches.",
+        url: "https://www.semanticscholar.org/author/Bhagat-K-S/2408268696",
     },
 ];

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { aboutData, personalInfo } from '../data/portfolio';
 
-function AnimatedCounter({ value, suffix = '+' }) {
+function AnimatedCounter({ value, suffix = '+', toFixed = 0 }) {
     const [count, setCount] = useState(0);
     const ref = useRef(null);
     const hasAnimated = useRef(false);
@@ -22,7 +22,7 @@ function AnimatedCounter({ value, suffix = '+' }) {
                             duration: 2000,
                             ease: 'outExpo',
                             onUpdate: () => {
-                                setCount(Math.floor(obj.val));
+                                setCount(toFixed > 0 ? obj.val.toFixed(toFixed) : Math.floor(obj.val));
                             },
                         });
                         observer.unobserve(entry.target);
@@ -152,7 +152,7 @@ export default function About() {
                             {aboutData.stats.map((stat, i) => (
                                 <div key={i} className="stat-card glass-card" style={{ opacity: 0 }}>
                                     <div className="stat-value">
-                                        <AnimatedCounter value={stat.value} />
+                                        <AnimatedCounter value={stat.value} suffix={stat.suffix ?? '+'} toFixed={stat.toFixed ?? 0} />
                                     </div>
                                     <div className="stat-label">{stat.label}</div>
                                 </div>

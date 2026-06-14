@@ -2,18 +2,20 @@ import { useState, useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
 import { skillsData } from '../data/portfolio';
 import {
-    FaReact, FaPython, FaFigma, FaGitAlt, FaJava, FaC,
-    FaBrain, FaCamera, FaMicrochip, FaNetworkWired, FaRobot
+    FaReact, FaPython, FaGitAlt, FaJava,
+    FaBrain, FaCamera, FaNetworkWired, FaRobot,
+    FaDocker, FaNodeJs, FaAws, FaLinux, FaGithub
 } from 'react-icons/fa6';
 import {
-    SiTailwindcss, SiPostgresql, SiCplusplus, SiVercel, SiCodesandbox,
-    SiArduino, SiOpencv, SiFlask, SiSpringboot
+    SiTailwindcss, SiPostgresql, SiOpencv, SiFlask,
+    SiPytorch, SiFastapi, SiDjango, SiTypescript, SiVite, SiRedis, SiJavascript
 } from 'react-icons/si';
 
 const iconMap = {
-    FaReact, SiTailwindcss, FaPython, SiPostgresql, SiCplusplus, FaJava, FaC,
-    FaFigma, FaGitAlt, SiArduino, SiVercel, SiCodesandbox,
-    SiOpencv, SiFlask, FaBrain, FaCamera, FaMicrochip, FaNetworkWired, FaRobot, SiSpringboot
+    FaReact, SiTailwindcss, FaPython, SiPostgresql, FaJava,
+    FaGitAlt, SiOpencv, SiFlask, FaBrain, FaCamera, FaNetworkWired, FaRobot,
+    FaDocker, FaNodeJs, FaAws, FaLinux, FaGithub,
+    SiPytorch, SiFastapi, SiDjango, SiTypescript, SiVite, SiRedis, SiJavascript
 };
 
 export default function Skills() {
