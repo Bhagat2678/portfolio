@@ -1,134 +1,150 @@
 import { useEffect, useRef } from 'react';
-import { animate, createTimeline, stagger } from 'animejs';
-import { personalInfo } from '../data/portfolio';
-import { FaArrowRight, FaDownload } from 'react-icons/fa6';
-import Scene from '../components/Scene';
+import gsap from 'gsap';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import TerrainCanvas from '../components/TerrainCanvas';
+import { disciplineMarquee, heroStats, personalInfo } from '../data/profile';
 
 export default function Hero() {
-    const sectionRef = useRef(null);
-    const nameRef = useRef(null);
-    const greetingRef = useRef(null);
-    const roleRef = useRef(null);
-    const buttonsRef = useRef(null);
-    const scrollRef = useRef(null);
-    const orbsAnimated = useRef(false);
+  const rootRef = useRef(null);
 
-    useEffect(() => {
-        const tl = createTimeline({
-            defaults: {
-                ease: 'outExpo',
-            },
-            delay: 2500,
-        });
+  useEffect(() => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+    if (reduced || !rootRef.current) return undefined;
 
-        // Greeting slides up with fade
-        tl.add(greetingRef.current, {
-            opacity: [0, 1],
-            translateY: [30, 0],
-            duration: 700,
-        });
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-reveal', {
+        y: 28,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    }, rootRef);
 
-        // Name characters cascade in with 3D rotation
-        const chars = nameRef.current?.querySelectorAll('.char');
-        if (chars && chars.length > 0) {
-            tl.add(chars, {
-                opacity: [0, 1],
-                translateY: [80, 0],
-                rotateX: [40, 0],
-                scale: [0.5, 1],
-                duration: 700,
-                delay: stagger(30),
-                ease: 'outBack',
-            }, '-=300');
-        }
+    return () => ctx.revert();
+  }, []);
 
-        // Role text slides in
-        tl.add(roleRef.current, {
-            opacity: [0, 1],
-            translateY: [25, 0],
-            duration: 700,
-        }, '-=200');
+  return (
+    <section
+      id="hero"
+      ref={rootRef}
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-10"
+    >
+      <TerrainCanvas />
 
-        // Buttons pop in
-        const buttons = buttonsRef.current?.children;
-        if (buttons && buttons.length > 0) {
-            tl.add(buttons, {
-                opacity: [0, 1],
-                translateY: [30, 0],
-                scale: [0.8, 1],
-                duration: 600,
-                delay: stagger(120),
-                ease: 'outBack',
-            }, '-=300');
-        }
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 25% 45%, color-mix(in srgb, var(--bg-ground) 72%, transparent) 0%, transparent 72%)',
+        }}
+      />
 
-        // Scroll indicator fades in
-        tl.add(scrollRef.current, {
-            opacity: [0, 1],
-            translateY: [15, 0],
-            duration: 800,
-        }, '-=200');
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-12 sm:px-8">
+        <div className="hero-reveal mb-8 flex flex-wrap items-center gap-4 font-mono-tech text-xs tracking-[0.16em] uppercase">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: 'var(--accent-telemetry)' }}
+            />
+            {personalInfo.availability}
+          </span>
+          <span style={{ color: 'var(--ink-secondary)' }}>{personalInfo.coordinates}</span>
+        </div>
 
-        // Animate hero orbs with a mesmerizing pulse after hero loads
-        if (!orbsAnimated.current) {
-            orbsAnimated.current = true;
-            const orbs = sectionRef.current?.querySelectorAll('.hero-orb');
-            if (orbs && orbs.length > 0) {
-                animate(orbs, {
-                    scale: [0.8, 1.1, 1],
-                    opacity: [0, 0.35],
-                    duration: 2000,
-                    delay: stagger(300, { start: 2800 }),
-                    ease: 'outQuad',
-                });
-            }
-        }
+        <h1 className="hero-reveal font-display text-[clamp(3.2rem,10.5vw,8.75rem)] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase">
+          {personalInfo.name}
+        </h1>
 
-        return () => tl.cancel();
-    }, []);
+        <div className="hero-reveal mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="font-display text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">
+              {personalInfo.headline}
+            </p>
+            <p
+              className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              {personalInfo.subheadline}
+            </p>
+          </div>
 
-    const fullName = `${personalInfo.firstName} ${personalInfo.lastName}`;
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-mono-tech text-xs font-medium tracking-[0.14em] uppercase transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--accent-signal)',
+                color: 'var(--accent-signal-ink)',
+              }}
+            >
+              Selected Work <ArrowDownRight className="h-4 w-4" />
+            </a>
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 font-mono-tech text-xs font-medium tracking-[0.14em] uppercase transition-colors hover:border-[var(--accent-signal)]"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              Resume PDF <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
 
-    return (
-        <section className="hero" id="hero" ref={sectionRef}>
-            {/* Background orbs */}
-            <div className="hero-orb hero-orb-1" />
-            <div className="hero-orb hero-orb-2" />
-            <div className="hero-orb hero-orb-3" />
-
-            <Scene />
-
-            <div className="hero-content">
-                <p className="hero-greeting" ref={greetingRef} style={{ opacity: 0, transform: 'translateY(30px)' }}>
-                    👋 Hello, I'm
-                </p>
-                <h1 className="hero-name" ref={nameRef}>
-                    {fullName.split('').map((char, i) => (
-                        <span key={i} className="char" style={char === ' ' ? { width: '0.3em', display: 'inline-block' } : undefined}>
-                            {char === ' ' ? '\u00A0' : char}
-                        </span>
-                    ))}
-                </h1>
-                <p className="hero-role" ref={roleRef} style={{ opacity: 0, transform: 'translateY(25px)' }}>
-                    {personalInfo.tagline}
-                </p>
-                <div className="hero-buttons" ref={buttonsRef}>
-                    <a href="#projects" className="btn-primary" style={{ opacity: 0 }} onClick={(e) => {
-                        e.preventDefault();
-                        document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-                    }}>
-                        View My Work <FaArrowRight />
-                    </a>
-                    <a href={personalInfo.resumeUrl} className="btn-secondary" style={{ opacity: 0 }}>
-                        <FaDownload /> Download CV
-                    </a>
-                </div>
+        <div
+          className="hero-reveal mt-14 grid grid-cols-3 gap-6 border-t pt-7 sm:max-w-xl"
+          style={{ borderColor: 'var(--border-hairline)' }}
+        >
+          {heroStats.map((stat) => (
+            <div key={stat.label}>
+              <div className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {stat.value}
+              </div>
+              <div
+                className="mt-1 font-mono-tech text-[11px] tracking-[0.12em] uppercase"
+                style={{ color: 'var(--ink-secondary)' }}
+              >
+                {stat.label}
+              </div>
             </div>
+          ))}
+        </div>
+      </div>
 
-            <div className="hero-scroll" ref={scrollRef} style={{ opacity: 0 }}>
-                <span>Scroll</span>
-                <div className="scroll-line" />
-            </div>
-        </section>
-    );
+      <div
+        aria-hidden="true"
+        className="relative z-10 overflow-hidden border-y py-3"
+        style={{
+          borderColor: 'var(--border-hairline)',
+          backgroundColor: 'var(--bg-surface)',
+        }}
+      >
+        <div
+          className="animate-marquee gap-10 font-mono-tech text-xs tracking-[0.22em] uppercase"
+          style={{ color: 'var(--ink-secondary)' }}
+        >
+          {[...disciplineMarquee, ...disciplineMarquee].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-10">
+              <span>{item}</span>
+              <span style={{ color: 'var(--accent-signal)' }}>//</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
