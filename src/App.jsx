@@ -1,53 +1,37 @@
-import { useState, useEffect } from 'react';
-import Lenis from 'lenis';
-
-import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Skills from './sections/Skills';
-import Projects from './sections/Projects';
-import Experience from './sections/Experience';
-import Contact from './sections/Contact';
+import MagneticCursorBadge from './components/MagneticCursorBadge';
+import ScrollManager from './components/ScrollManager';
 import Footer from './sections/Footer';
+import HomePage from './pages/HomePage';
+import CaseStudyPage from './pages/CaseStudyPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+export function AppShell() {
+  return (
+    <ThemeProvider>
+      <div className="studio-grain min-h-screen">
+        <ScrollManager />
+        <MagneticCursorBadge />
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/work/:slug" element={<CaseStudyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </ThemeProvider>
+  );
+}
 
 export default function App() {
-  const [preloading, setPreloading] = useState(true);
-
-  useEffect(() => {
-    // Initialize smooth scrolling with Lenis
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
   return (
-    <>
-      {preloading && <Preloader onComplete={() => setPreloading(false)} />}
-      <CustomCursor />
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
