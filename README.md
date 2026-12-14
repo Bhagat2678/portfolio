@@ -4,7 +4,7 @@
 
 **Interactive creative-studio portfolio showcasing work across AI/ML, Computer Vision, Rust & C23 systems, robotics, and full-stack engineering.**
 
-[![Live Site](https://img.shields.io/badge/Live_Site-Vercel-09090B?style=for-the-badge&logo=vercel&logoColor=FF4D2E)](https://portfolio-bhagat2678s-projects.vercel.app)
+[![Live Site](https://img.shields.io/badge/Live_Site-bhagatks.vercel.app-09090B?style=for-the-badge&logo=vercel&logoColor=FF4D2E)](https://bhagatks.vercel.app/)
 [![React 19](https://img.shields.io/badge/React_19-09090B?style=for-the-badge&logo=react&logoColor=2DD4BF)](https://react.dev)
 [![Vite 7](https://img.shields.io/badge/Vite_7-09090B?style=for-the-badge&logo=vite&logoColor=FF4D2E)](https://vite.dev)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_v4-09090B?style=for-the-badge&logo=tailwindcss&logoColor=2DD4BF)](https://tailwindcss.com)
