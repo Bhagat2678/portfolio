@@ -17,8 +17,8 @@ describe('Hero and SelectedWork showcase', () => {
     );
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/bhagat k s/i);
-    expect(screen.getByText('20')).toBeInTheDocument();
-    expect(screen.getByText('8.54')).toBeInTheDocument();
+    expect(screen.getByText('16')).toBeInTheDocument();
+    expect(screen.getByText('8.7')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute(
       'href',
       '/Bhagat_KS_Resume.pdf'

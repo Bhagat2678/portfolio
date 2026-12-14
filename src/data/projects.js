@@ -1,7 +1,7 @@
 export const ARCHIVE_CATEGORIES = [
   'All',
   'AI & ML',
-  'Systems & Graphics',
+  'Systems & Tools',
   'Full-Stack',
   'Hardware & IoT',
 ];
@@ -205,7 +205,7 @@ export const archiveProjects = [
     slug: 'underleaf',
     title: 'Underleaf',
     year: '2026',
-    category: 'Systems & Graphics',
+    category: 'Systems & Tools',
     visibility: 'private',
     githubUrl: null,
     liveUrl: null,
@@ -216,22 +216,6 @@ export const archiveProjects = [
       'Architected cleanly across Electron main/preload processes and React renderer.',
     ],
     stack: ['Electron', 'React', 'TypeScript', 'Node.js'],
-  },
-  {
-    slug: 'medballast',
-    title: 'MedBallast',
-    year: '2026',
-    category: 'Full-Stack',
-    visibility: 'public',
-    githubUrl: 'https://github.com/Adarsh-P-Thomson/MedBallast',
-    liveUrl: null,
-    summary:
-      'Federated national health supply-chain platform (plus private admin portal) giving suppliers, hospitals, and pharmacies a shared operating layer with strict organization-scoped access.',
-    highlights: [
-      'Built on Next.js 16 App Router with organization-level isolation across healthcare stakeholders.',
-      'Paired with a dedicated private administrative control plane.',
-    ],
-    stack: ['Next.js 16', 'React', 'TypeScript', 'Tailwind CSS'],
   },
   {
     slug: 'startup-showdown',
@@ -264,54 +248,6 @@ export const archiveProjects = [
       'Mobile-optimized checkpoint scanning and real-time leaderboard progression.',
     ],
     stack: ['Next.js', 'SQLite', 'Drizzle ORM', 'JavaScript'],
-  },
-  {
-    slug: 'akshayanagara-f1-sim',
-    title: 'Akshayanagara Lake F1 Simulator',
-    year: '2026',
-    category: 'Systems & Graphics',
-    visibility: 'public',
-    githubUrl: 'https://github.com/Akshayweeby/FCG_mini',
-    liveUrl: null,
-    summary:
-      'C++17 & OpenGL 3.3 interactive 3D driving simulator modeled on the real Akshayanagara Lake aerial perimeter loop, complete with marked lanes, lake geometry, and vehicle rendering.',
-    highlights: [
-      'Built custom OpenGL 3.3 rendering pipeline, shaders, and track geometry in C++17.',
-      'Modeled directly from aerial lake map references with cross-platform CMake build support.',
-    ],
-    stack: ['C++17', 'OpenGL 3.3', 'GLFW', 'GLAD', 'CMake'],
-  },
-  {
-    slug: 'sky-cabin',
-    title: 'Sky Cabin 3D',
-    year: '2026',
-    category: 'Systems & Graphics',
-    visibility: 'private',
-    githubUrl: null,
-    liveUrl: null,
-    summary:
-      'Interactive 3D in-flight service simulation game written from scratch in pure C and OpenGL, featuring custom camera systems, clipping geometry, and cabin modeling.',
-    highlights: [
-      'Hand-built 3D cabin geometry, camera controller, and clipping modules in pure C.',
-      'Developed as a computer graphics mini-project grounded in classical rendering algorithms.',
-    ],
-    stack: ['C', 'OpenGL', '3D Graphics', 'Makefile'],
-  },
-  {
-    slug: 'bharat-lens',
-    title: 'Bharat Lens',
-    year: '2026',
-    category: 'Full-Stack',
-    visibility: 'private',
-    githubUrl: null,
-    liveUrl: null,
-    summary:
-      'Geospatial Indian district and geopolitical intelligence dashboard featuring smart viewport-aware district border rendering, smooth transitions, and Postgres/Redis-backed APIs.',
-    highlights: [
-      'Implemented smart district border visibility and smooth zoom-level fade transitions.',
-      'Full-stack TypeScript architecture with PostgreSQL migrations and Redis caching.',
-    ],
-    stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Redis'],
   },
   {
     slug: 'medical-ml',

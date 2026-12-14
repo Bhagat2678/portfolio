@@ -18,16 +18,20 @@ import {
 describe('portfolio data invariants', () => {
   const allProjects = [...flagshipProjects, ...archiveProjects];
 
-  it('contains exactly 7 flagship and 13 archive projects (20 total)', () => {
+  it('contains exactly 7 flagship and 9 archive projects (16 total)', () => {
     expect(flagshipProjects).toHaveLength(7);
-    expect(archiveProjects).toHaveLength(13);
-    expect(allProjects).toHaveLength(20);
+    expect(archiveProjects).toHaveLength(9);
+    expect(allProjects).toHaveLength(16);
   });
 
-  it('excludes Quadrants / ML Model Swap completely', () => {
+  it('excludes removed repositories completely', () => {
     const serialized = JSON.stringify(allProjects).toLowerCase();
     expect(serialized).not.toContain('quadrant');
     expect(serialized).not.toContain('modelswap');
+    expect(serialized).not.toContain('bharat lens');
+    expect(serialized).not.toContain('akshayanagara');
+    expect(serialized).not.toContain('medballast');
+    expect(serialized).not.toContain('sky cabin');
   });
 
   it('has unique slugs and zero placeholder # URLs', () => {
@@ -79,8 +83,10 @@ describe('portfolio data invariants', () => {
     expect(capabilityDomains).toHaveLength(4);
     expect(publications).toHaveLength(2);
     expect(experienceItems.length).toBeGreaterThanOrEqual(1);
-    expect(educationItem.cgpa).toBe('8.54 / 10');
+    expect(educationItem.cgpa).toBe('8.7 / 10');
     expect(certifications).toHaveLength(4);
+    expect(certifications.some((c) => c.name === 'Java Foundations' && c.issuer === 'Infosys Springboard')).toBe(true);
+    expect(certifications.some((c) => /cyber security/i.test(c.name))).toBe(false);
     expect(workshops).toHaveLength(2);
   });
 });

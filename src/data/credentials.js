@@ -45,12 +45,12 @@ export const educationItem = {
   institution: 'Dayananda Sagar Academy of Technology and Management',
   location: 'Bengaluru, Karnataka',
   period: '2024 — 2028',
-  cgpa: '8.54 / 10',
+  cgpa: '8.7 / 10',
   focus: 'AI/ML, Computer Vision, Systems Programming, DBMS, Operating Systems, Computer Networks',
 };
 
 export const certifications = [
-  { name: 'Cyber Security Foundation Certification', issuer: 'Infosys Springboard', date: 'Nov 2025' },
+  { name: 'Java Foundations', issuer: 'Infosys Springboard', date: '' },
   { name: 'Database Management System Part 1', issuer: 'Infosys Springboard', date: 'Apr 2026' },
   { name: 'Git & GitHub: Working with Git Repositories', issuer: 'Infosys Springboard', date: 'May 2026' },
   { name: 'MATLAB Intermediate', issuer: 'Infosys Springboard', date: 'May 2026' },

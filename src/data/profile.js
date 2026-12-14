@@ -28,9 +28,9 @@ export const socialLinks = [
 ];
 
 export const heroStats = [
-  { value: '20', label: 'Shipped Projects' },
+  { value: '16', label: 'Shipped Projects' },
   { value: '02', label: 'Published Papers' },
-  { value: '8.54', label: 'B.E. CSE CGPA' },
+  { value: '8.7', label: 'B.E. CSE CGPA' },
 ];
 
 export const disciplineMarquee = [
@@ -43,7 +43,7 @@ export const disciplineMarquee = [
 ];
 
 export const aboutBio = [
-  'I am a Computer Science Engineering student at Dayananda Sagar Academy of Technology and Management (CGPA 8.54 / 10) focused on engineering systems that move cleanly from research prototypes into real-world deployment.',
+  'I am a Computer Science Engineering student at Dayananda Sagar Academy of Technology and Management (CGPA 8.7 / 10) focused on engineering systems that move cleanly from research prototypes into real-world deployment.',
   'My work spans the full stack of modern computing: custom deep-learning and vision pipelines (YOLOv8, U-Net, ArcFace, Graph RAG), zero-dependency C23 desktop tools and Rust on-device LLM benchmarks, confined-space inspection robotics, and full-stack web platforms.',
   'Outside coursework, I have co-authored two published research papers (IEEE CSITSS 2025 & AIJFR 2025) and serve as Event Coordinator & Creative Designer at Maker Space DSATM, where I helped lead "The Edge of Intelligence" national hardware makeathon with 120+ participants.',
 ];

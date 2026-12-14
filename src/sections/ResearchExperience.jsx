@@ -147,7 +147,7 @@ export default function ResearchExperience() {
                   <li key={cert.name} className="py-3 first:pt-0">
                     <p className="text-sm font-semibold">{cert.name}</p>
                     <p className="mt-0.5 font-mono-tech text-xs" style={{ color: 'var(--ink-muted)' }}>
-                      {cert.issuer} · {cert.date}
+                      {cert.date ? `${cert.issuer} · ${cert.date}` : cert.issuer}
                     </p>
                   </li>
                 ))}
