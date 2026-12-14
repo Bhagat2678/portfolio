@@ -1,7 +1,10 @@
 import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/profile';
+import { useScrollController } from '../context/ScrollContext';
 
 export default function Footer() {
+  const { scrollToTop } = useScrollController();
+
   return (
     <footer className="border-t py-8" style={{ borderColor: 'var(--border-hairline)' }}>
       <div
@@ -11,7 +14,7 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} {personalInfo.name} · Engineered in Bengaluru</p>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollToTop(false)}
           className="inline-flex items-center gap-1.5 uppercase tracking-[0.14em] transition-colors hover:text-[var(--accent-signal)]"
           style={{ color: 'var(--ink-secondary)' }}
         >

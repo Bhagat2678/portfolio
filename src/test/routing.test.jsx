@@ -14,14 +14,14 @@ describe('Application routing', () => {
     expect(screen.getByText(/flagship case studies/i)).toBeInTheDocument();
   });
 
-  it('renders a public flagship case study with GitHub link and next project wrap', () => {
+  it('renders a public flagship case study with GitHub link and next project wrap', async () => {
     render(
       <MemoryRouter initialEntries={['/work/zero-dep-markdown']}>
         <AppShell />
       </MemoryRouter>
     );
     expect(
-      screen.getByRole('heading', { level: 1, name: /zero-dep markdown visualizer/i })
+      await screen.findByRole('heading', { level: 1, name: /zero-dep markdown visualizer/i })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /view repository/i })).toHaveAttribute(
       'href',
@@ -33,26 +33,35 @@ describe('Application routing', () => {
     );
   });
 
-  it('renders a private flagship case study with Private Repository badge and no GitHub link', () => {
+  it('renders a private flagship case study with Private Repository badge and no GitHub link', async () => {
     render(
       <MemoryRouter initialEntries={['/work/ai-budget-benchmark']}>
         <AppShell />
       </MemoryRouter>
     );
     expect(
-      screen.getByRole('heading', { level: 1, name: /ai budget benchmark/i })
+      await screen.findByRole('heading', { level: 1, name: /ai budget benchmark/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/private repository/i)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /view repository/i })).not.toBeInTheDocument();
   });
 
-  it('renders NotFoundPage for unknown /work/:slug paths', () => {
+  it('renders NotFoundPage for unknown /work/:slug paths', async () => {
     render(
       <MemoryRouter initialEntries={['/work/does-not-exist']}>
         <AppShell />
       </MemoryRouter>
     );
-    expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /page not found/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /return home/i })).toHaveAttribute('href', '/');
+  });
+
+  it('handles malformed hash fragments without throwing DOMException', () => {
+    render(
+      <MemoryRouter initialEntries={['/#123-invalid-selector']}>
+        <AppShell />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /bhagat k s/i })).toBeInTheDocument();
   });
 });

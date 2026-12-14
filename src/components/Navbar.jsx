@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useScrollController } from '../context/ScrollContext';
 import { personalInfo } from '../data/profile';
 
 const NAV_ITEMS = [
@@ -14,10 +15,20 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const { isDark, toggleTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const { scrollToHash, stopScroll, startScroll } = useScrollController();
   const location = useLocation();
   const navigate = useNavigate();
+  const routeKey = `${location.pathname}${location.hash}`;
+  const [openRouteKey, setOpenRouteKey] = useState(null);
+  const menuOpen = openRouteKey === routeKey;
+  const setMenuOpen = (next) => {
+    setOpenRouteKey((prev) => {
+      const currentlyOpen = prev === routeKey;
+      const shouldOpen = typeof next === 'function' ? next(currentlyOpen) : next;
+      return shouldOpen ? routeKey : null;
+    });
+  };
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -29,6 +40,27 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    stopScroll();
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpenRouteKey(null);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      startScroll();
+    };
+  }, [menuOpen, stopScroll, startScroll]);
+
   const handleSectionClick = (e, hash) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -36,10 +68,7 @@ export default function Navbar() {
       navigate('/' + hash);
       return;
     }
-    const target = document.querySelector(hash);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToHash(hash);
   };
 
   return (
@@ -65,6 +94,7 @@ export default function Navbar() {
         >
           <Link
             to="/"
+            onClick={() => setMenuOpen(false)}
             className="font-mono-tech text-xs font-medium tracking-[0.22em] uppercase transition-colors hover:opacity-80"
             style={{ color: 'var(--ink-primary)' }}
           >

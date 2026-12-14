@@ -1,10 +1,14 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 afterEach(() => {
   cleanup();
+  ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
 });
+
+window.scrollTo = vi.fn();
 
 if (typeof window.localStorage?.clear !== 'function') {
   const store = new Map();

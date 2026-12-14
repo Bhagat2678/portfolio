@@ -12,13 +12,13 @@ describe('Studio Chrome', () => {
     document.documentElement.setAttribute('data-theme', 'dark');
   });
 
-  it('renders TerrainCanvas graceful fallback when WebGL is unavailable in jsdom', () => {
+  it('renders TerrainCanvas graceful fallback when WebGL is unavailable in jsdom', async () => {
     render(
       <ThemeProvider>
         <TerrainCanvas />
       </ThemeProvider>
     );
-    expect(screen.getByTestId('terrain-fallback')).toBeInTheDocument();
+    expect(await screen.findByTestId('terrain-fallback')).toBeInTheDocument();
   });
 
   it('renders TerrainCanvas fallback when prefers-reduced-motion is enabled', () => {
@@ -57,5 +57,26 @@ describe('Studio Chrome', () => {
     const menuBtn = screen.getByRole('button', { name: /open navigation menu/i });
     await user.click(menuBtn);
     expect(screen.getByRole('dialog', { name: /mobile navigation/i })).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
+
+    await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
+    expect(screen.getByRole('dialog', { name: /mobile navigation/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /bhagat \/\/ ks/i }));
+    expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
+  });
+
+  it('renders TerrainCanvas fallback when WebGLRenderer throws at runtime', async () => {
+    const getCtxSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({});
+    render(
+      <ThemeProvider>
+        <TerrainCanvas />
+      </ThemeProvider>
+    );
+    expect(await screen.findByTestId('terrain-fallback')).toBeInTheDocument();
+    getCtxSpy.mockRestore();
   });
 });

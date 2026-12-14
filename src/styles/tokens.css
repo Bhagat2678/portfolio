@@ -7,7 +7,7 @@
   --bg-nav: rgba(9, 9, 11, 0.78);
   --ink-primary: #f4f1ea;
   --ink-secondary: #9e9a92;
-  --ink-muted: #63605a;
+  --ink-muted: #8a867e;
   --border-hairline: rgba(244, 241, 234, 0.1);
   --border-strong: rgba(244, 241, 234, 0.24);
   --accent-signal: #ff4d2e;
@@ -26,10 +26,10 @@
   --bg-nav: rgba(245, 242, 235, 0.84);
   --ink-primary: #111114;
   --ink-secondary: #5a5750;
-  --ink-muted: #848078;
+  --ink-muted: #66625b;
   --border-hairline: rgba(17, 17, 20, 0.12);
   --border-strong: rgba(17, 17, 20, 0.28);
-  --accent-signal: #e63e1f;
+  --accent-signal: #c93216;
   --accent-signal-ink: #ffffff;
   --accent-telemetry: #0f766e;
   --grid-line: rgba(17, 17, 20, 0.06);

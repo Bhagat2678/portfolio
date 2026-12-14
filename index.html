@@ -21,11 +21,16 @@
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
-      var params = new URLSearchParams(window.location.search);
-      var redirect = params.get('p');
-      if (redirect && redirect.startsWith('/')) {
-        window.history.replaceState(null, '', redirect);
-      }
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var redirect = params.get('p');
+        if (redirect && redirect.startsWith('/') && !/^\/[/\\]/.test(redirect)) {
+          var resolved = new URL(redirect, window.location.origin);
+          if (resolved.origin === window.location.origin) {
+            window.history.replaceState(null, '', resolved.pathname + resolved.search + resolved.hash);
+          }
+        }
+      } catch (e) {}
     })();
   </script>
 </head>
