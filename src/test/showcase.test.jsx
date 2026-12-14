@@ -7,7 +7,7 @@ import SelectedWork from '../sections/SelectedWork';
 import { flagshipProjects } from '../data/projects';
 
 describe('Hero and SelectedWork showcase', () => {
-  it('renders hero identity, stats, and resume CTA', () => {
+  it('renders hero identity and stats without resume CTA', () => {
     render(
       <MemoryRouter>
         <ThemeProvider>
@@ -19,10 +19,7 @@ describe('Hero and SelectedWork showcase', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/bhagat k s/i);
     expect(screen.getByText('16')).toBeInTheDocument();
     expect(screen.getByText('8.7')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute(
-      'href',
-      '/Bhagat_KS_Resume.pdf'
-    );
+    expect(screen.queryByRole('link', { name: /resume/i })).not.toBeInTheDocument();
   });
 
   it('renders all 7 flagship projects with case study links and artwork', () => {

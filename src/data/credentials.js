@@ -9,7 +9,7 @@ export const publications = [
       'Vatsala G A, K A Vidya, Anirudh Aarya G R, Anushka Raj, Bhagat K S, Agarbattiwala Jaweriya Anis Shariff',
     summary:
       'Proposed a low-cost fetal heart rate monitoring system combining fECG sensors and signal processing techniques for real-time perinatal health monitoring.',
-    url: 'https://www.semanticscholar.org/author/Bhagat-K-S/2408268696',
+    url: null,
   },
   {
     id: 'aijfr-2025',
@@ -20,7 +20,7 @@ export const publications = [
       'Akshay Vishwanath Basavanalmath, Achyut Mallikarjun Sulikeri, Arjun M K, Bhagat K S, Deepthi Rajesh',
     summary:
       'Surveyed toll plaza architectures across capacity and LOS modeling, RFID/GPS-based toll collection, ANPR, AI/ML traffic prediction, and smart traffic management.',
-    url: 'https://www.semanticscholar.org/author/Bhagat-K-S/2408268696',
+    url: null,
   },
 ];
 

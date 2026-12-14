@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from 'lucide-react';
-import { FaBookOpen, FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { personalInfo, socialLinks } from '../data/profile';
 
 const SOCIAL_ICONS = {
   github: FaGithub,
   linkedin: FaLinkedinIn,
-  scholar: FaBookOpen,
 };
 
 function resolveEmailConfig(override) {

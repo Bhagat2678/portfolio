@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useScrollController } from '../context/ScrollContext';
 import { personalInfo } from '../data/profile';
@@ -131,19 +131,6 @@ export default function Navbar() {
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-xs font-medium tracking-[0.1em] uppercase transition-opacity hover:opacity-90 sm:inline-flex"
-              style={{
-                backgroundColor: 'var(--accent-signal)',
-                color: 'var(--accent-signal-ink)',
-              }}
-            >
-              Resume <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
@@ -189,18 +176,6 @@ export default function Navbar() {
           </ul>
 
           <div className="flex flex-col gap-4 border-t pt-6" style={{ borderColor: 'var(--border-hairline)' }}>
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-mono-tech text-xs font-medium tracking-[0.14em] uppercase"
-              style={{
-                backgroundColor: 'var(--accent-signal)',
-                color: 'var(--accent-signal-ink)',
-              }}
-            >
-              Download Resume <ArrowUpRight className="h-4 w-4" />
-            </a>
             <p className="font-mono-tech text-xs" style={{ color: 'var(--ink-muted)' }}>
               {personalInfo.coordinates}
             </p>

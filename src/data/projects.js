@@ -272,7 +272,7 @@ export const archiveProjects = [
     category: 'AI & ML',
     visibility: 'public',
     githubUrl: 'https://github.com/Bhagat2678/PBL-final',
-    liveUrl: 'https://www.semanticscholar.org/author/Bhagat-K-S/2408268696',
+    liveUrl: null,
     summary:
       'Java 21 & JavaFX MVC toll plaza management system integrating real-time OpenCV webcam vehicle capture, automated toll calculation, evasion tracking, and PostgreSQL transaction reporting.',
     highlights: [

@@ -48,5 +48,6 @@ describe('ProjectArchive, AboutCapabilities, and ResearchExperience', () => {
     expect(screen.getAllByText(/8\.7 \/ 10/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/java foundations/i)).toBeInTheDocument();
     expect(screen.queryByText(/cyber security/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /semantic scholar/i })).not.toBeInTheDocument();
   });
 });

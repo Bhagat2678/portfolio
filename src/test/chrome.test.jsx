@@ -50,6 +50,7 @@ describe('Studio Chrome', () => {
     );
 
     const themeBtn = screen.getByRole('button', { name: /switch to light mode/i });
+    expect(screen.queryByRole('link', { name: /resume/i })).not.toBeInTheDocument();
     await user.click(themeBtn);
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     expect(screen.getByRole('button', { name: /switch to dark mode/i })).toBeInTheDocument();

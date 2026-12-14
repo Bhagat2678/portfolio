@@ -77,9 +77,12 @@ describe('portfolio data invariants', () => {
     expect(getNextProject('armadrillo')?.slug).toBe('ai-budget-benchmark');
   });
 
-  it('includes complete profile, social links, and credentials', () => {
-    expect(personalInfo.resumeUrl).toBe('/Bhagat_KS_Resume.pdf');
-    expect(socialLinks.map((s) => s.name)).toEqual(['GitHub', 'LinkedIn', 'Semantic Scholar']);
+  it('includes complete profile, social links, and credentials without resume or Semantic Scholar links', () => {
+    expect(personalInfo.resumeUrl).toBeUndefined();
+    expect(socialLinks.map((s) => s.name)).toEqual(['GitHub', 'LinkedIn']);
+    expect(JSON.stringify({ personalInfo, socialLinks, publications, allProjects }).toLowerCase()).not.toContain(
+      'semanticscholar'
+    );
     expect(capabilityDomains).toHaveLength(4);
     expect(publications).toHaveLength(2);
     expect(experienceItems.length).toBeGreaterThanOrEqual(1);

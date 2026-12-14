@@ -8,7 +8,6 @@ export const personalInfo = {
   location: 'Bengaluru, Karnataka',
   coordinates: 'BLR // 12.97°N 77.59°E',
   availability: 'Open to Engineering & Research Roles',
-  resumeUrl: '/Bhagat_KS_Resume.pdf',
 };
 
 export const socialLinks = [
@@ -18,12 +17,6 @@ export const socialLinks = [
     url: 'https://www.linkedin.com/in/bhagat-k-s-3a569032b/',
     handle: 'bhagat-k-s',
     key: 'linkedin',
-  },
-  {
-    name: 'Semantic Scholar',
-    url: 'https://www.semanticscholar.org/author/Bhagat-K-S/2408268696',
-    handle: '2 Published Papers',
-    key: 'scholar',
   },
 ];
 

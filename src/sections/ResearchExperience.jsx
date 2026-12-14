@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, BookOpen, GraduationCap } from 'lucide-react';
+import { Award, BookOpen, GraduationCap } from 'lucide-react';
 import {
   certifications,
   educationItem,
@@ -61,16 +61,6 @@ export default function ResearchExperience() {
                   <p className="mt-3 font-mono-tech text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                     Authors: {paper.authors}
                   </p>
-                </div>
-                <div className="mt-6">
-                  <a
-                    href={paper.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium tracking-[0.12em] uppercase transition-colors hover:text-[var(--accent-signal)]"
-                  >
-                    Semantic Scholar <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
                 </div>
               </article>
             ))}

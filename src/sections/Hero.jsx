@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import TerrainCanvas from '../components/TerrainCanvas';
 import { disciplineMarquee, heroStats, personalInfo } from '../data/profile';
 
@@ -88,19 +88,6 @@ export default function Hero() {
               }}
             >
               Selected Work <ArrowDownRight className="h-4 w-4" />
-            </a>
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 font-mono-tech text-xs font-medium tracking-[0.14em] uppercase transition-colors hover:border-[var(--accent-signal)]"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--ink-primary)',
-              }}
-            >
-              Resume PDF <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>

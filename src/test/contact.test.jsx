@@ -15,7 +15,7 @@ describe('Contact section', () => {
     vi.clearAllMocks();
   });
 
-  it('renders all 3 social links including Semantic Scholar and copies email', async () => {
+  it('renders GitHub and LinkedIn social links without Semantic Scholar and copies email', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -29,7 +29,7 @@ describe('Contact section', () => {
       'https://github.com/Bhagat2678'
     );
     expect(screen.getByRole('link', { name: /linkedin/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /semantic scholar/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /semantic scholar/i })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /copy email/i }));
     expect(writeText).toHaveBeenCalledWith('bhagatks2678@gmail.com');
