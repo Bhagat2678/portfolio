@@ -1,5 +1,7 @@
 export const personalInfo = {
   name: 'Bhagat K S',
+  firstName: 'Bhagat',
+  lastName: 'K S',
   monogram: 'BHAGAT // KS',
   headline: 'Building intelligent systems from silicon to browser.',
   subheadline:

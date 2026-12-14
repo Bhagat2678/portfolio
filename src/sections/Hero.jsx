@@ -62,7 +62,8 @@ export default function Hero() {
         </div>
 
         <h1 className="hero-reveal font-display text-[clamp(3.2rem,10.5vw,8.75rem)] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase">
-          {personalInfo.name}
+          <span className="block">{personalInfo.firstName}</span>{' '}
+          <span className="block whitespace-nowrap">{personalInfo.lastName}</span>
         </h1>
 
         <div className="hero-reveal mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
